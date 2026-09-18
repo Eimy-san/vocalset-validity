@@ -1,0 +1,89 @@
+\section{Results}
+
+\subsection{Chance level, seed stability, and the main comparison}
+
+A label-permutation test (200 permutations through the identical singer-grouped fold pipeline) established that the handcrafted battery performs far above chance: the real \uar{} of 0.608 compares with a permutation mean of 0.059 and a maximum of 0.067 across permutations ($p < 0.005$). Repeating the full cross-validation with five random seeds gave 0.611 $\pm$ 0.003 for \feat{} with logistic regression and 0.693 $\pm$ 0.006 for \mert{} statistics with the MLP, so evaluation noise from fold assignment and optimizer randomness is an order of magnitude smaller than the differences between representation families reported below.
+
+Table~\ref{tab:matrix} shows the main comparison: 17-way technique classification under singer-grouped five-fold cross-validation, for six feature sets crossed with three heads (a linear SVM on the handcrafted battery scored 0.562), plus the end-to-end convolutional baseline. Three findings stand out. First, in this two-checkpoint comparison the pretraining domain mattered more than the head architecture: frozen \mert{} statistics reached 0.714 with logistic regression, whereas frozen wav2vec~2.0 statistics --- a model with the same pooling scheme, dimensionality, and head --- reached only 0.568, below the 34-dimensional handcrafted battery (0.608). Mean-only pooling of the speech model's states (768-d) was consistently worse than statistics pooling over the same states (mean, standard deviation, and maximum per dimension; 2304-d; 0.529 vs.\ 0.568), indicating that technique information beyond the average state trajectory is captured by its dispersion and extrema. Second, end-to-end training from scratch collapsed to 0.309 $\pm$ 0.024 across three seeds (per-seed 0.283--0.342, with fold-to-fold SDs of 0.12--0.15), far below all frozen-representation pipelines and unstable across folds; with roughly 160 recordings per class on average, task-specific spectrogram learning did not approach even the interpretable baseline. Third, fusing handcrafted features with \mert{} statistics added almost nothing over \mert{} alone (0.719 vs.\ 0.714), while fusing them with wav2vec~2.0 statistics slightly degraded the handcrafted result (0.601 vs.\ 0.608); under the tested classifiers, the handcrafted battery thus provided little additional discriminative benefit when concatenated with \mert{} statistics. The complete feature--head grid, including the linear-SVM column, is provided in Supplementary Table~S1, and seed-level replication values in Supplementary Table~S4.
+
+\begin{table}[tb]
+\centering
+\caption{Technique classification (\uar{} over 17 classes, singer-grouped 5-fold CV, $n=2{,}687$). The CNN row gives mean $\pm$ SD over three training seeds; all other entries are fold means.}
+\label{tab:matrix}
+\begin{tabular}{lccc}
+\toprule
+Feature set & LogReg & MLP & RF \\
+\midrule
+Handcrafted (34-d)          & 0.608 & 0.580 & 0.576 \\
+wav2vec~2.0 mean (768-d)    & 0.529 & 0.536 & 0.365 \\
+wav2vec~2.0 stats (2304-d)  & 0.568 & 0.578 & 0.392 \\
+MERT stats (2304-d)         & \textbf{0.714} & 0.698 & 0.417 \\
+HC + wav2vec stats          & 0.601 & 0.580 & 0.468 \\
+HC + MERT stats             & \textbf{0.719} & 0.710 & 0.495 \\
+\midrule
+CNN from scratch (mel)      & \multicolumn{3}{c}{0.309 $\pm$ 0.024 (3 seeds)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Information structure: technique versus singer}
+
+If learned representations retain substantial singer-specific information, singer identity should remain decodable even when evaluation is conducted on held-out technique contexts. Figure~\ref{fig:info} decouples the two. With folds grouped by technique (so that identity is decoded on recordings of held-out technique categories), \feat{} with logistic regression predicts singer identity at only 0.458, well below its technique performance (0.608, from the singer-grouped folds of the previous subsection), whereas both learned representations show the opposite profile: wav2vec~2.0 statistics support high singer decodability (0.720) despite weaker technique performance (0.568), and \mert{} statistics remained highly decodable at the singer level (0.846) while scoring 0.714 on technique. Because the two tasks differ in class granularity and fold definition, we read Figure~\ref{fig:info} as a contrast of capacity profiles rather than as a common-scale comparison. Identity information in the learned representations thus generalizes across technique contexts. A sex-predictability check on the handcrafted battery reached 0.97 accuracy, showing that voice-type information is abundant in these acoustic summaries; because the factorial design has every singer perform every technique, however, sex is marginally independent of the technique labels and cannot by itself produce class-discriminative shortcuts, although voice-type-dependent acoustic realizations of the same technique remain possible. Full singer-decoding results for all heads are reported in Supplementary Table~S2. The ordering is clear --- singer decodability is highest for \mert{}, intermediate for the speech model, and lowest for the handcrafted battery --- yet, as the next subsection shows, the representation with the \emph{highest} nuisance capacity was also the one whose technique advantage survived every sparse-coverage protocol we tested.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig4_info.pdf}
+\caption{Technique information versus singer information. For each feature set (logistic-regression head), the filled marker shows technique \uar{} under singer-grouped five-fold cross-validation and the open marker shows singer-identity \uar{} under technique-grouped five-fold cross-validation, in which identity is decoded on recordings of held-out technique categories. The two tasks differ in class granularity (17 vs.\ 20) and fold definition; the plot therefore contrasts capacity profiles rather than placing the two scores on a common scale.}
+\label{fig:info}
+\end{figure}
+
+\subsection{Per-class difficulty and error structure}
+
+Figure~\ref{fig:perclass} visualizes pooled per-class recalls with exact Clopper--Pearson intervals for the two strongest feature sets; the complete numeric values for all 17 classes are listed in Supplementary Table~S3. \mert{} improved recall on 16 of 17 classes relative to \feat{}, often substantially (Belt\_Harsh 0.663 $\rightarrow$ 0.842; MessaDiVoce 0.566 $\rightarrow$ 0.798; Breathy 0.552 $\rightarrow$ 0.701; Trill 0.433 $\rightarrow$ 0.600), and reached a perfect 1.000 on Lip\_Trill; the only exception was SpeakInRhythm, whose twenty recordings make both intervals so wide (0.950 and 0.800 with overlapping CIs) that the dip is not interpretable. The classes with the narrowest intervals (n $\geq$ 190) are also the ones where the representation contrast is most reliable. What is diagnostic for measurement validity is what did \emph{not} improve: the two slow-context dynamic classes remained the weakest cells of the design for both representations. Slow\_Legato\_Forte --- already flagged in the data audit because its label was partly corrupted in the original release --- had recall 0.171 (95\% CI $[0.105, 0.257]$) for \feat{} and 0.343 ($[0.253, 0.442]$) for \mert{}; Slow\_MoltoVibrato likewise stayed near half accuracy (0.404 vs.\ 0.494).
+
+Confusion profiles show why. For \feat{}, the single largest confusion mass in the entire matrix was the forte--piano pair within fast articulated singing (95 of 338 Fast\_Articulated\_Forte recordings mislabeled as Fast\_Articulated\_Piano; 104 of 358 in the reverse direction), and the same pattern recurred in slow legato (34 of 105 Slow\_Legato\_Forte mislabeled as Slow\_Legato\_Piano). \mert{} reproduced this structure (83 and 88 fast-pair confusions; 23 of 105 slow-legato), and its remaining slow-context confusions again crossed the dynamic contrast within a slow context: MoltoVibrato (20/138) and Slow\_MoltoVibrato (21/89) were most often mislabeled as Slow\_Legato\_Piano, and Slow\_Legato\_Piano itself was most often mislabeled as Slow\_Legato\_Forte (22/393). In other words, both instruments largely preserve the sung context (fast articulation, slow legato) and fail on the \emph{contrast dimension} within that context, most consistently on dynamic level. Dynamic level in this corpus is a singer-relative quantity --- forte and piano are defined against each singer's own habitual loudness --- and one datum sharpens this point: the handcrafted battery already contains an absolute loudness measurement, yet still failed these classes. Had forte and piano occupied consistent absolute level ranges across singers, that single measurement would have separated them; its failure indicates that singers' dynamic ranges overlap across the roster, so the label boundary is singer-relative rather than absolute. By contrast, contrasts with clearer local acoustic signatures, such as vibrato presence, breathiness, and trill, showed substantially larger gains with \mert{} than with \feat{}. The largest class-to-class confusion pairs for both representations are listed in Supplementary Table~S7.
+
+
+
+\subsection{Protocol robustness}
+
+The singer-decodability results raise the question of whether \mert{}'s advantage would survive evaluation protocols that expose it to fewer singers. Table~\ref{tab:protocol} shows that it does. On the corpus' official singer-disjoint split (15 training, 5 test singers; 634 test recordings), \mert{} scored 0.720 (bootstrap 95\% CI $[0.683, 0.754]$) against 0.611 for \feat{} ($[0.573, 0.651]$), essentially reproducing the cross-validation contrast ($+0.109$ vs.\ $+0.106$); wav2vec~2.0 statistics scored 0.582 ($[0.544, 0.620]$), and the fusion of handcrafted features with \mert{} reached 0.726 ($[0.689, 0.760]$). More stringently, across 60 random five-singer test splits, \mert{} outperformed \feat{} on every single split (Figure~\ref{fig:protocol}): the mean advantage was $+0.098$ ($\mathit{SD} = 0.029$, range $[+0.045, +0.151]$), with the empirical probability of a positive difference at 1.00 and of an advantage larger than 0.05 at 0.95. The rank ordering of representation families --- music-domain SSL, handcrafted, speech-domain SSL --- was thus invariant from the densest to the sparsest singer coverage we tested, while absolute \uar{} levels changed little (\feat{} 0.607--0.611; \mert{} 0.705--0.720). All individual held-out singer sets and per-split scores are provided in Supplementary Table~S6.
+
+\begin{table}[H]
+\centering
+\caption{Protocol comparison (logistic-regression head, \uar{}). CV: singer-grouped 5-fold. Official: corpus' 15/5 singer split with recording-level bootstrap 95\% CI (1{,}000 resamples), conditional on the five designated test singers. Splits-5: mean $\pm$ SD over 60 random five-singer test splits.}
+\label{tab:protocol}
+\begin{tabular}{lccc}
+\toprule
+Feature set & CV & Official split & 5-singer splits \\
+\midrule
+Handcrafted (34-d)         & 0.608 & 0.611 [0.573, 0.651] & 0.607 $\pm$ 0.042 \\
+wav2vec~2.0 stats (2304-d) & 0.568 & 0.582 [0.544, 0.620] & -- \\
+MERT stats (2304-d)        & 0.714 & 0.720 [0.683, 0.754] & 0.705 $\pm$ 0.038 \\
+HC + MERT                  & 0.719 & 0.726 [0.689, 0.760] & -- \\
+\midrule
+$\Delta$(MERT $-$ HC)      & $+0.106$ & $+0.109$ & $+0.098 \pm 0.029$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Testing the F0-voicing hypothesis}
+
+A natural measurement-theoretic account holds that classes defined primarily by F0 behavior should be hardest where pitch control is weakest, and that per-class difficulty should track the class' average voicing ratio. The data do not support this link within the annotated taxonomy: per-class voicing ratios spanned only 0.77--0.91 across the 17 classes (every technique category is sung in sustained phonation), and the Spearman correlation between per-class voicing ratio and per-class recall was $\rho = -0.265$ ($p = 0.30$, $n = 17$), if anything negative. Voiced-fraction variation is therefore too compressed in this corpus to organize class difficulty; difficulty instead organized around singer-relative dynamic contrasts, as shown above. This negative result is itself informative for instrument design: within a corpus in which every recording is voiced by construction, voicing-based validity arguments lose discriminative power, and validity evidence must come from error structure and protocol analysis rather than from frame-level voicing statistics.
+
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_perclass.pdf}
+\caption{Per-class recall for \feat{} (gray) and \mert{} statistics (teal) with exact 95\% Clopper--Pearson intervals, pooled across singer-grouped CV folds (logistic-regression head). Classes are sorted by \feat{} recall. \mert{} improved on 16 of 17 classes; the sole decline (SpeakInRhythm, $n=20$) has strongly overlapping intervals. The singer-relative dynamic contrast Slow\_Legato\_Forte remains the weakest cell for both representations.}
+\label{fig:perclass}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_protocol.pdf}
+\caption{Protocol robustness of the \mert{} advantage. (a) Each point is one of 60 random five-singer test splits; \mert{} statistics exceed \feat{} on every split (all points above the identity line). (b) The paired difference $\Delta$ has mean $+0.098$ ($\mathit{SD}=0.029$, range $[+0.045,+0.151]$); 57 of 60 splits exceed $+0.05$.}
+\label{fig:protocol}
+\end{figure}
+
+\FloatBarrier

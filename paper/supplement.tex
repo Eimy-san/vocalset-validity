@@ -1,0 +1,353 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\linespread{1.05}
+\renewcommand{\thetable}{S\arabic{table}}
+\newcommand{\uar}{\textsc{uar}}
+\newcommand{\feat}{\textsc{hc34}}
+\newcommand{\mert}{\textsc{mert}}
+\newcommand{\wv}{\textsc{wav2vec}}
+
+\begin{document}
+
+\title{Supplementary Material for\\
+``Measurement validity and generalizability of automated vocal-technique
+assessment: a singer-disjoint evaluation of handcrafted and self-supervised
+acoustic features''}
+\author{}
+\date{}
+\maketitle
+
+\section{S1. Full feature--head matrix}
+
+Table~\ref{tab:s1} reports the complete technique-classification matrix under
+singer-grouped five-fold cross-validation, including the linear SVM that was
+run only for the low-dimensional handcrafted set (heads were selected before
+seeing results; no hyperparameter search was performed on held-out singers).
+All values are unweighted average recall over the 17 technique classes,
+averaged over the five folds.
+
+\begin{table}[H]
+\centering
+\caption{Technique classification, \uar{}, singer-grouped 5-fold CV ($n=2{,}687$).}
+\label{tab:s1}
+\begin{tabular}{lcccc}
+\toprule
+Feature set & LogReg & SVM & RF & MLP \\
+\midrule
+Handcrafted (34-d) & 0.608 & 0.562 & 0.576 & 0.580 \\
+wav2vec 2.0 mean (768-d) & 0.529 & --- & 0.365 & 0.536 \\
+wav2vec 2.0 stats (2304-d) & 0.568 & --- & 0.392 & 0.578 \\
+MERT stats (2304-d) & 0.714 & --- & 0.417 & 0.698 \\
+HC + wav2vec stats & 0.601 & --- & 0.468 & 0.580 \\
+HC + MERT stats & 0.719 & --- & 0.495 & 0.710 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{S2. Singer-identity decoding}
+
+Identity was decoded with folds grouped by \emph{technique}: each fold holds
+out all recordings of one or more technique categories, so identity is
+predicted on recordings of held-out technique contexts and cannot borrow from
+same-technique recordings of the same singer. Table~\ref{tab:s2} reports all
+heads that were run for this probe. The corresponding technique-classification
+values for the same feature sets under singer-grouped cross-validation appear
+in Table~S1 (LogReg/MLP columns); the main-text figure pairs the two axes
+directly.
+
+\begin{table}[H]
+\centering
+\caption{Singer-identity decoding, \uar{} over 20 singers, technique-grouped 5-fold CV.}
+\label{tab:s2}
+\begin{tabular}{lccc}
+\toprule
+Feature set & LogReg & RF & MLP \\
+\midrule
+Handcrafted (34-d) & 0.458 & 0.563 & --- \\
+wav2vec 2.0 mean (768-d) & --- & --- & --- \\
+wav2vec 2.0 stats (2304-d) & 0.720 & 0.693 & --- \\
+MERT stats (2304-d) & 0.846 & 0.835 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A sex-predictability probe (logistic regression on the handcrafted battery,
+singer-grouped folds) reached 0.972, confirming that voice-type information
+is abundant in these acoustic summaries; because the factorial design gives
+every singer every technique, sex is marginally independent of the technique
+labels and cannot by itself produce class-discriminative shortcuts.
+
+\section{S3. Per-class recall with exact intervals}
+
+Table~\ref{tab:sperc} lists pooled per-class recall with exact
+Clopper--Pearson 95\% intervals for the two strongest feature sets
+(logistic-regression head, pooled across singer-grouped cross-validation
+folds). These values back the main-text Figure~3 dumbbell plot.
+
+\begin{table}[H]
+\centering
+\caption{Pooled per-class recall with exact 95\% Clopper--Pearson intervals (\uar{}, logistic-regression head, singer-grouped CV).}
+\label{tab:sperc}
+\setlength{\tabcolsep}{4.5pt}
+\small
+\begin{tabular}{lrl}
+\toprule
+Class & \feat{} recall [CI] & \mert{} recall [CI] \\
+\midrule
+Belt\_Harsh (190) & 0.663 [0.591, 0.730] & 0.842 [0.782, 0.891] \\
+Breathy (87) & 0.552 [0.441, 0.659] & 0.701 [0.594, 0.795] \\
+Fast\_Articulated\_Forte (338) & 0.651 [0.597, 0.702] & 0.713 [0.662, 0.761] \\
+Fast\_Articulated\_Piano (358) & 0.648 [0.596, 0.698] & 0.704 [0.654, 0.751] \\
+FullVoice (95) & 0.579 [0.473, 0.680] & 0.779 [0.682, 0.858] \\
+Lip\_Trill (159) & 0.950 [0.903, 0.978] & 1.000 [0.977, 1.000] \\
+MessaDiVoce (99) & 0.566 [0.462, 0.665] & 0.798 [0.705, 0.872] \\
+MoltoVibrato (138) & 0.558 [0.471, 0.642] & 0.645 [0.559, 0.724] \\
+Slow\_Legato\_Forte (105) & 0.171 [0.105, 0.257] & 0.343 [0.253, 0.442] \\
+Slow\_Legato\_Piano (393) & 0.684 [0.636, 0.730] & 0.715 [0.668, 0.759] \\
+Slow\_MoltoVibrato (89) & 0.404 [0.302, 0.514] & 0.494 [0.387, 0.602] \\
+Slow\_StraightTone (95) & 0.611 [0.505, 0.709] & 0.726 [0.625, 0.813] \\
+SpeakInRhythm (20) & 0.950 [0.751, 0.999] & 0.800 [0.563, 0.943] \\
+StraightTone (250) & 0.604 [0.540, 0.665] & 0.680 [0.618, 0.737] \\
+Trill (90) & 0.433 [0.329, 0.542] & 0.600 [0.491, 0.702] \\
+Trillo (93) & 0.667 [0.561, 0.761] & 0.817 [0.724, 0.890] \\
+VeryBreathy (88) & 0.591 [0.481, 0.695] & 0.739 [0.634, 0.827] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{S4. Seed stability}
+
+Table~\ref{tab:s4} lists per-seed cross-validation \uar{} values for two
+representative feature--head pairs (columns are five random seeds).
+Table~\ref{tab:scnn} reports the CNN separately: each row is one of three
+training seeds, and its columns are the five singer-disjoint cross-validation
+folds within that training seed, with the across-fold mean and standard
+deviation. All standard deviations are population SDs (NumPy default),
+matching the convention used throughout the paper.
+
+\begin{table}[H]
+\centering
+\caption{Seed stability of \feat{} + LogReg and \mert{} stats + MLP. Columns are five random seeds; ``mean'' and ``SD'' summarize across seeds.}
+\label{tab:s4}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Run & Seed 1 & Seed 2 & Seed 3 & Seed 4 & Seed 5 & mean & SD \\
+\midrule
+HC34 + LogReg & 0.608 & 0.617 & 0.608 & 0.608 & 0.611 & 0.611 & 0.003 \\
+MERT stats + MLP & 0.698 & 0.686 & 0.688 & 0.690 & 0.702 & 0.693 & 0.006 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Fold-level CNN results. Each row is one training seed; columns are the five singer-disjoint CV folds within that seed, with across-fold mean and SD.}
+\label{tab:scnn}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Training seed & Fold 1 & Fold 2 & Fold 3 & Fold 4 & Fold 5 & mean & SD \\
+\midrule
+CNN (seed 20250911) & 0.068 & 0.482 & 0.303 & 0.124 & 0.441 & 0.283 & 0.165 \\
+CNN (seed 1) & 0.396 & 0.498 & 0.140 & 0.281 & 0.197 & 0.302 & 0.130 \\
+CNN (seed 2) & 0.475 & 0.283 & 0.327 & 0.527 & 0.097 & 0.342 & 0.152 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{S5. The 60 random five-singer splits}
+
+Table~\ref{tab:s6} lists, for each of the 60 random five-singer test splits,
+the held-out singers and the per-split \uar{} of \feat{} and \mert{}
+statistics (logistic-regression head). Splits were drawn once with a fixed
+seed and reused for both feature sets, so the comparison is paired.
+
+\begin{longtable}{rllcc}
+\caption{Per-split results for the 60 random five-singer test splits.}
+\label{tab:s6}\\
+\toprule
+\# & Held-out singers & \feat{} & \mert{} & $\Delta$ \\
+\midrule
+\endfirsthead
+\toprule
+\# & Held-out singers & \feat{} & \mert{} & $\Delta$ \\
+\midrule
+\endhead
+1 & f7, f8, m8, f6, m2 & 0.581 & 0.669 & +0.088 \\
+2 & m4, f4, m11, f8, f9 & 0.683 & 0.751 & +0.068 \\
+3 & f1, m11, m7, f9, m9 & 0.634 & 0.718 & +0.085 \\
+4 & m6, m11, f1, m5, f5 & 0.585 & 0.734 & +0.149 \\
+5 & m10, m9, f4, f1, f5 & 0.581 & 0.712 & +0.131 \\
+6 & f7, m2, f6, m1, f5 & 0.598 & 0.695 & +0.097 \\
+7 & m11, f9, f5, f2, m9 & 0.634 & 0.689 & +0.055 \\
+8 & f7, f5, m4, f6, m11 & 0.617 & 0.700 & +0.083 \\
+9 & f4, m10, m3, f7, f8 & 0.628 & 0.691 & +0.063 \\
+10 & m3, m8, f2, m4, f3 & 0.606 & 0.717 & +0.111 \\
+11 & f2, m7, m5, m1, m10 & 0.596 & 0.741 & +0.145 \\
+12 & m6, m11, m1, f1, m2 & 0.608 & 0.716 & +0.107 \\
+13 & f9, m9, f5, f2, m5 & 0.604 & 0.680 & +0.075 \\
+14 & m4, m2, f7, m3, f9 & 0.611 & 0.720 & +0.109 \\
+15 & f7, m4, m10, f6, f4 & 0.629 & 0.680 & +0.051 \\
+16 & m10, f8, m2, m6, m7 & 0.616 & 0.692 & +0.076 \\
+17 & m8, f9, m5, m2, f4 & 0.580 & 0.676 & +0.096 \\
+18 & m11, f4, f6, m10, m9 & 0.580 & 0.637 & +0.057 \\
+19 & f8, m1, m9, f2, f9 & 0.662 & 0.748 & +0.086 \\
+20 & m11, m7, m9, m2, m5 & 0.524 & 0.628 & +0.104 \\
+21 & m4, m3, m10, m9, f7 & 0.554 & 0.673 & +0.119 \\
+22 & m10, f7, m3, m7, m11 & 0.530 & 0.649 & +0.119 \\
+23 & m5, m4, m11, f3, f8 & 0.676 & 0.722 & +0.047 \\
+24 & f7, f2, m7, f9, f3 & 0.664 & 0.713 & +0.049 \\
+25 & f9, m3, m9, f4, m4 & 0.619 & 0.728 & +0.109 \\
+26 & f8, m6, m9, m1, f2 & 0.607 & 0.747 & +0.141 \\
+27 & m2, m3, m8, m5, m1 & 0.499 & 0.646 & +0.147 \\
+28 & m1, f9, m8, m4, f5 & 0.639 & 0.778 & +0.139 \\
+29 & m7, m5, f1, m4, f9 & 0.661 & 0.732 & +0.071 \\
+30 & f9, m11, f6, m4, f2 & 0.649 & 0.728 & +0.079 \\
+31 & f1, m9, m7, m2, f6 & 0.616 & 0.676 & +0.060 \\
+32 & m2, f5, m8, f2, f3 & 0.608 & 0.721 & +0.113 \\
+33 & m2, m1, m6, f4, m10 & 0.616 & 0.710 & +0.094 \\
+34 & f8, f4, m4, f9, m10 & 0.681 & 0.763 & +0.082 \\
+35 & f2, m4, m11, m10, m8 & 0.628 & 0.690 & +0.062 \\
+36 & m5, f2, m6, f7, m2 & 0.576 & 0.680 & +0.104 \\
+37 & m6, f6, m8, m1, m10 & 0.565 & 0.678 & +0.112 \\
+38 & f7, m11, m5, f3, m4 & 0.637 & 0.726 & +0.089 \\
+39 & f2, m3, m2, m4, m6 & 0.594 & 0.719 & +0.126 \\
+40 & f9, m3, f8, m6, f2 & 0.617 & 0.764 & +0.148 \\
+41 & m1, m2, m11, m9, m8 & 0.513 & 0.641 & +0.129 \\
+42 & m8, f5, f7, m9, f8 & 0.574 & 0.684 & +0.110 \\
+43 & m11, f9, f4, f1, m3 & 0.645 & 0.747 & +0.103 \\
+44 & f8, f5, m11, f3, m5 & 0.655 & 0.714 & +0.060 \\
+45 & m6, f4, m2, m9, m3 & 0.509 & 0.659 & +0.151 \\
+46 & f8, m10, m5, m6, f3 & 0.617 & 0.696 & +0.079 \\
+47 & f1, m9, f2, m2, m10 & 0.604 & 0.721 & +0.117 \\
+48 & m10, f6, m2, m3, f4 & 0.592 & 0.660 & +0.069 \\
+49 & m9, f3, m3, m8, m11 & 0.540 & 0.622 & +0.083 \\
+50 & f4, m6, f6, m3, f7 & 0.555 & 0.676 & +0.121 \\
+51 & f5, f4, f6, m2, m5 & 0.628 & 0.673 & +0.045 \\
+52 & m1, f9, m4, f5, m10 & 0.650 & 0.800 & +0.150 \\
+53 & m9, m3, m4, f7, f3 & 0.584 & 0.702 & +0.118 \\
+54 & f3, m6, f6, f9, f4 & 0.594 & 0.706 & +0.112 \\
+55 & f6, f2, m4, m6, m8 & 0.602 & 0.704 & +0.101 \\
+56 & m7, f1, f8, m2, m5 & 0.608 & 0.722 & +0.114 \\
+57 & f5, f4, m2, m5, m10 & 0.593 & 0.694 & +0.101 \\
+58 & m1, f8, m5, f2, f1 & 0.667 & 0.789 & +0.122 \\
+59 & f9, m10, m1, f7, m2 & 0.652 & 0.742 & +0.089 \\
+60 & m7, f8, f2, m11, m9 & 0.635 & 0.705 & +0.070 \\
+\midrule
+\multicolumn{5}{c}{Mean $\pm$ SD: 0.607 $\pm$ 0.042 \quad 0.705 $\pm$ 0.038 \quad $\Delta$ +0.098 $\pm$ 0.029}\\
+\bottomrule
+\end{longtable}
+
+\section{S6. Confusion pairs}
+
+Table~\ref{tab:s7} lists the largest true-class $\to$ predicted-class
+confusion masses for both representations (pooled CV folds, logistic-regression
+head), sorted by \feat{} frequency.
+
+\begin{table}[H]
+\centering
+\caption{Largest confusion pairs. Counts are recordings; denominators are class sizes.}
+\label{tab:s7}
+\small
+\begin{tabular}{lr lr}
+\toprule
+\multicolumn{2}{c}{\feat{}} & \multicolumn{2}{c}{\mert{} stats} \\
+\cmidrule(lr){1-2}\cmidrule(lr){3-4}
+Pair & $n$ & Pair & $n$ \\
+\midrule
+Fast\_Articulated\_Piano $\to$ Fast\_Articulated\_Forte & 104 & Fast\_Articulated\_Piano $\to$ Fast\_Articulated\_Forte & 88 \\
+Fast\_Articulated\_Forte $\to$ Fast\_Articulated\_Piano & 95 & Fast\_Articulated\_Forte $\to$ Fast\_Articulated\_Piano & 83 \\
+MoltoVibrato $\to$ Slow\_Legato\_Piano & 39 & MoltoVibrato $\to$ Slow\_Legato\_Piano & 20 \\
+Slow\_MoltoVibrato $\to$ Slow\_Legato\_Piano & 38 & Slow\_MoltoVibrato $\to$ Slow\_Legato\_Piano & 21 \\
+Slow\_Legato\_Forte $\to$ Slow\_Legato\_Piano & 34 & Slow\_Legato\_Forte $\to$ Slow\_Legato\_Piano & 23 \\
+Slow\_Legato\_Piano $\to$ Slow\_MoltoVibrato & 26 & Slow\_Legato\_Piano $\to$ Slow\_Legato\_Forte & 22 \\
+MessaDiVoce $\to$ StraightTone & 23 & MessaDiVoce $\to$ StraightTone & 13 \\
+StraightTone $\to$ Belt\_Harsh & 18 & StraightTone $\to$ Belt\_Harsh & 19 \\
+VeryBreathy $\to$ Slow\_StraightTone & 17 & VeryBreathy $\to$ Slow\_StraightTone & 14 \\
+Trill $\to$ FullVoice & 16 & Trill $\to$ MessaDiVoce & 10 \\
+FullVoice $\to$ Trill & 15 & FullVoice $\to$ StraightTone & 6 \\
+Slow\_StraightTone $\to$ VeryBreathy & 15 & Slow\_StraightTone $\to$ VeryBreathy & 11 \\
+Breathy $\to$ StraightTone & 14 & Breathy $\to$ StraightTone & 11 \\
+Belt\_Harsh $\to$ Slow\_StraightTone & 10 & Belt\_Harsh $\to$ StraightTone & 9 \\
+Trillo $\to$ Trill & 9 & Trillo $\to$ Trill & 8 \\
+Lip\_Trill $\to$ Slow\_Legato\_Forte & 5 & --- & 0 \\
+SpeakInRhythm $\to$ Belt\_Harsh & 1 & SpeakInRhythm $\to$ MoltoVibrato & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{S7. Feature definitions}
+
+Table~\ref{tab:s8} summarizes the 34 handcrafted measurements. F0- and
+amplitude-based quantities (21) were derived from the released per-frame
+annotation tracks; spectral quantities (13) were computed from the audio.
+Quantities computed in both domains carry a \texttt{spec\_} prefix in the
+spectral version.
+
+\begin{table}[H]
+\centering
+\caption{Handcrafted feature battery (\feat{}, 34 dimensions).}
+\label{tab:s8}
+\small
+\begin{tabular}{ll}
+\toprule
+Features & Interpretation \\
+\midrule
+f0\_mean, f0\_median & central F0 level (Hz) \\
+f0\_std, f0\_range, f0\_iqr & F0 dispersion \\
+f0\_min, f0\_max & F0 extremes \\
+jitter\_local, jitter\_rap & cycle-to-cycle F0 perturbation \\
+vib\_rate, vib\_extent & vibrato rate (Hz) and extent (semitones) \\
+amp\_mean, amp\_std, amp\_range, amp\_cv & amplitude level, dispersion, dynamics \\
+tremolo\_rate & amplitude oscillation rate \\
+voicing\_ratio, n\_frames, n\_voiced\_frames & phonation proportion and frame counts \\
+contour\_slope, n\_direction\_changes & pitch-contour shape and control \\
+duration\_s & recording duration \\
+loudness\_db & absolute loudness estimate \\
+spr\_db, spr\_mean\_db & spectral peak-to-rest ratio (spot and mean) \\
+hnr\_proxy\_db & harmonics-to-noise proxy \\
+band\_ratio\_spr\_d & energy concentration around spectral peak \\
+hf\_ratio & high-frequency energy ratio \\
+flatness & spectral flatness \\
+zcr & zero-crossing rate \\
+centroid\_hz & spectral centroid \\
+spec\_vib\_rate, spec\_vib\_extent & spectral-domain vibrato estimates \\
+spec\_jitter\_local & spectral-domain jitter estimate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{S8. Implementation details}
+
+Feature extraction and classification used Python with \texttt{scikit-learn};
+self-supervised features were extracted with PyTorch (2.6.0, CUDA 12.4) using
+the self-supervised wav2vec~2.0 Base checkpoint (\texttt{facebook/wav2vec2-base},
+pre-training only, no supervised fine-tuning; 16~kHz)
+and MERT-v1-95M (24~kHz), both applied frozen; final-layer states were pooled
+by mean (768-d) or by concatenating mean, standard deviation, and maximum per
+dimension (2304-d). The CNN used 128-band log-mel spectrograms (50--8000~Hz,
+400 frames, dB-scaled with peak normalization), a four-block convolutional
+stack (32--64--128--256 channels, batch normalization), a linear classifier,
+class-weighted cross-entropy (weights capped at 3), Adam (learning rate
+$10^{-3}$, batch 32, 50 epochs), and the same singer-disjoint folds as all
+other models. The permutation test used 200 label permutations through the
+identical fold pipeline (real \uar{} 0.608, permutation maximum 0.067,
+Monte Carlo $p = 1/201 = 0.005$; no permuted
+statistic exceeded the observed value). Bootstrap intervals on the official split used 1{,}000
+resamples of test recordings. The audit chain (file naming, joins, relabeling,
+ledger) is described in the main text; the analysis manifest contains 2{,}688
+recordings, of which 2{,}687 entered all analyses: one recording (singer m8,
+scales context, Slow\_Legato\_Forte) produced no valid MERT embedding at
+extraction and was lost in the inner join of feature tables.
+
+\end{document}

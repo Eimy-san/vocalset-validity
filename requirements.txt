@@ -1,0 +1,8 @@
+torch==2.6.0
+transformers>=4.40
+pandas>=2.0
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+soundfile>=0.12
+matplotlib>=3.8

@@ -1,0 +1,65 @@
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Viewed as a measurement study, four findings organize the results. First, how much technique information a frozen representation carried covaried with its pretraining domain in our two-checkpoint comparison: a music-domain model reached 0.714--0.720 \uar{} across protocols, a speech-domain model of matched size and identical aggregation reached 0.568--0.582, and a fully interpretable 34-dimensional battery sat between them at 0.608--0.611, while training a convolutional network from scratch on spectrograms collapsed to 0.309. With only one checkpoint per domain we cannot isolate what drove this difference (pretraining corpus, objective, or architecture), and we therefore state it as a domain-matched observation rather than a causal claim about ``music'' versus ``speech'' pretraining in general. Second, this ranking was invariant across evaluation protocols: the music-domain advantage over the handcrafted battery was $+0.106$ under dense singer-grouped cross-validation, $+0.109$ on the official fifteen-to-five singer split, and $+0.098 \pm 0.029$ across sixty random five-singer splits, winning on every one. Third, nuisance capacity and generalization came apart: the representation that decoded singer identity best (0.846) was the one whose technique advantage was most protocol-stable, so singer-decodability alone is not evidence that technique measurements are singer-confounded. Fourth, residual measurement failure was musically structured rather than diffuse: it concentrated on dynamic-level contrasts within fixed sung contexts --- quantities defined relative to each singer --- and a voicing-based account of per-class difficulty was rejected.
+
+\subsection{What kind of construct is a ``vocal technique'' label}
+
+These results suggest that the 17 technique categories do not form a single measurement construct. One group comprises contrasts with relatively direct acoustic signatures and stronger singer-general performance in this corpus: presence and rate of vibrato, degree of breathiness, trill versus non-trill, the roughness of belt onset, the swell pattern of messa di voce. For these, both instruments' errors shrank sharply once the representation could draw on music-domain regularities, with intervals that make the improvements interpretable (Supplementary Table~S3). A second group is singer-relative: forte versus piano is meaningful only against each singer's own dynamic range, and the corpus operationalizes it by asking the same singer to produce both levels within the same context. Cross-singer instruments fail on exactly this group, for both representations, with confusions that preserve the sung context while crossing the dynamic contrast. For measurement purposes these two groups demand different treatments: absolute contrasts can in principle be scored from a single recording, whereas singer-relative contrasts require either within-singer calibration (reference recordings, within-session baselines) or a redefinition of the construct itself (e.g., spectral balance and phonation effort rather than absolute level). An automated singing-assessment instrument that reports a single aggregate accuracy over such a mixed taxonomy will therefore overstate its validity for some classes and understate it for others; class-conditional reporting, as in Supplementary Table~S3, is the minimum adequate summary.
+
+\subsection{Nuisance capacity does not entail shortcut reliance}
+
+The information-structure results speak to a worry that recurs in paralinguistic modeling: that representations which encode speaker identity will lean on it when speaker and target attribute co-occur. In our singer-disjoint protocols that shortcut is structurally unavailable, and yet the most singer-transparent representation remained the best technique measurer on every split, including all sixty five-singer partitions. Singer-decodability should therefore be read as a capacity statistic --- how much identity information the representation contains --- and not, by itself, as a validity verdict; what matters is whether the technique-relevant dimensions of the representation generalize when identity cannot be reused. Our results do not license strong claims about other corpora, where the correlation between singer and technique distribution may be stronger than in this balanced factorial design; they do show that in a design built to decorrelate the two, high nuisance capacity coexisted with robust cross-singer technique measurement. For assessment practice, this reframes the audit question: rather than asking ``does the model know the singer,'' one should ask ``does the model's technique decision change when the singer changes,'' which only singer-disjoint protocols with varying coverage can answer.
+
+\subsection{Implications for corpus design and reporting}
+
+Three practical implications follow for groups building automated singing assessments. First, corpora that aim to support technique measurement should either normalize dynamic-level labels within singer (for example by recording calibrated reference tokens or annotating relative level within a singer--context block) or omit uncalibrated dynamic-level categories from the target taxonomy, because such singer-relative labels produce measurement items that cannot generalize across singers --- a structural property, not a modeling deficit, since our two best representations failed it in the same way. Second, fusion of interpretable with learned features is not automatically beneficial: handcrafted measurements added at most half a point to \mert{} and subtracted slightly from the handcrafted result when paired with the weaker speech representation, so feature-level interpretability in singing assessment may need to come from analyzing the learned space rather than from feature concatenation. Third, evaluation practice should include a sparse-coverage probe: sampling a handful of held-out singers and repeating the evaluation, as we did sixty times, is computationally cheap, produced a stable and sharply quantified picture (advantage positive in 60/60 splits), and would have caught singer-coverage artifacts that single cross-validation numbers conceal --- a concrete instance of the leakage-control discipline advocated for machine-learning-based science \citep{kapoor2023leakage}.
+
+\subsection{Relation to prior work}
+
+Our results connect to three strands of prior work. To the psychometric strand, they extend the logic of validated singing measurement \citep{silas2024singing} from ability testing to technique labeling, and they echo, in a machine-learning setting, the design logic behind corpora of contrasting vocalizations \citep{bruder2025covox}: contrasts, not just categories, are what an instrument must resolve. To the representation strand, they qualify the expectation that speech-domain self-supervision transfers wholesale to singing \citep{baevski2020wavvec,yakura2022selfsupervised}: in our singer-disjoint setting the speech checkpoint fell below a compact handcrafted battery, while the music-domain checkpoint \citep{li2023mert} led throughout, consistent with surveys that treat singing information processing as its own methodological domain \citep{gupta2022deep}. To the technique-modeling strand, our error analysis gives classification-based evidence --- complementing synthesis-side demonstrations of technique conditioning \citep{guo2025techsinger} --- that dynamic level is the axis on which current acoustic representations are least calibrated across singers, a point of contact for vocal-pedagogy measurement \citep{xu2022paralinguistic} and for in-the-wild corpus builders \citep{gu2025singnet}.
+
+\subsection{Limitations}
+
+Four limitations bound these conclusions. First, all evidence comes from one corpus with twenty professional singers and one annotation taxonomy; the singer-relative dynamics problem is demonstrated here, not yet generalized, and external validation was not possible because no publicly available dataset carries a matching technique taxonomy. Second, representation conclusions are scoped to two widely deployed frozen checkpoints (wav2vec~2.0 Base and MERT-v1-95M) with fixed aggregation; fine-tuning, larger checkpoints, and singing-specific pretraining were not tested, so our claims concern pretraining domain under a frozen-probing regime, not the frontier of representation learning. Third, the classifier heads were deliberately simple and untuned; the relative ranking could shift with tuned nonlinear heads, although the within-family pooling contrast (mean vs.\ statistics) and the permutation control suggest the main effects are representation-driven. Fourth, the end-to-end baseline used one architecture and training recipe without augmentation or pretraining, so it bounds what naive spectrogram learning achieves on this sample size rather than the best achievable end-to-end performance. Finally, the dynamic-level labels themselves inherit the corpus' operationalization --- forte and piano are self-calibrated by each singer --- which is precisely why they behave as singer-relative items; our analysis treats this as a finding about the construct, not noise in the gold standard.
+
+\FloatBarrier
+
+\section*{Open practices}
+
+The VocalSet and Annotated-VocalSet corpora are publicly released research
+data (Zenodo); this study is a secondary analysis and collected no new human
+recordings. The derived feature tables, per-fold predictions, result files,
+and the complete analysis code --- including the append-only experiment ledger
+that documents every pipeline decision --- will be made publicly available
+upon acceptance.
+
+\section*{Declarations}
+
+\noindent\textbf{Ethics approval and consent to participate.} Not applicable;
+the study analyzes publicly released corpora and processed no personally
+identifiable information beyond the corpus metadata.
+
+\medskip
+\noindent\textbf{Consent for publication.} Not applicable.
+
+\medskip
+\noindent\textbf{Data availability.} VocalSet (Zenodo record 1442513) and
+Annotated-VocalSet (Zenodo record 7061507) are publicly available under their
+released licenses.
+
+\medskip
+\noindent\textbf{Code availability.} Analysis code, extraction scripts, and
+result files will be made publicly available upon acceptance.
+
+\medskip
+\noindent\textbf{Author contributions.} [To be completed at de-anonymization.]
+
+\medskip
+\noindent\textbf{Competing interests.} The authors declare no competing
+interests.
+
+\medskip
+\noindent\textbf{Funding.} This research received no specific grant from any
+funding agency in the public, commercial, or not-for-profit sectors.

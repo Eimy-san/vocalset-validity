@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+*.wav
+*.zip
+*.pt
+*.pth
+*.ckpt
+
+data/raw/
+data/audio/

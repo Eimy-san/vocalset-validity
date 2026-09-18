@@ -1,0 +1,227 @@
+{
+ "official_boot_MERTstats2304": {
+  "point": 0.719907443554473,
+  "ci_lo": 0.6834208517440655,
+  "ci_hi": 0.7538815915993577
+ },
+ "official_boot_HC+MERT": {
+  "point": 0.7256178698866416,
+  "ci_lo": 0.6892544475830282,
+  "ci_hi": 0.760047916169217
+ },
+ "random_5singer_splits": {
+  "n_splits": 60,
+  "delta_mean": 0.09814312835613144,
+  "delta_std": 0.02918813506828696,
+  "delta_min": 0.04521261193285431,
+  "delta_max": 0.1507391900024715,
+  "frac_delta_gt_0": 1.0,
+  "frac_delta_gt_005": 0.95,
+  "frac_delta_gt_010": 0.5166666666666667,
+  "hc_mean": 0.6068046028860048,
+  "hc_std": 0.042134672537444406,
+  "mert_mean": 0.7049477312421359,
+  "mert_std": 0.037827551986934695
+ },
+ "pooled_cv_perclass_MERT": {
+  "fold_uars": [
+   0.7744936436112907,
+   0.6514472715597383,
+   0.7576667925311088,
+   0.6979537625861155,
+   0.6892696502489801
+  ],
+  "mean": 0.7141662241074467,
+  "per_class": {
+   "Belt_Harsh": {
+    "n": 190,
+    "recall": 0.8421052631578947,
+    "ci_lo": 0.7823318155489244,
+    "ci_hi": 0.8908623575483106
+   },
+   "Breathy": {
+    "n": 87,
+    "recall": 0.7011494252873564,
+    "ci_lo": 0.5935124486015673,
+    "ci_hi": 0.7946243133858186
+   },
+   "Fast_Articulated_Forte": {
+    "n": 338,
+    "recall": 0.7130177514792899,
+    "ci_lo": 0.6615896706434665,
+    "ci_hi": 0.7606681462768914
+   },
+   "Fast_Articulated_Piano": {
+    "n": 358,
+    "recall": 0.7039106145251397,
+    "ci_lo": 0.6536718532372983,
+    "ci_hi": 0.7507391782444255
+   },
+   "FullVoice": {
+    "n": 95,
+    "recall": 0.7789473684210526,
+    "ci_lo": 0.6821639882675957,
+    "ci_hi": 0.857653203070207
+   },
+   "Lip_Trill": {
+    "n": 159,
+    "recall": 1.0,
+    "ci_lo": 0.977066562569039,
+    "ci_hi": 1.0
+   },
+   "MessaDiVoce": {
+    "n": 99,
+    "recall": 0.797979797979798,
+    "ci_lo": 0.7053861421139338,
+    "ci_hi": 0.8720152673907363
+   },
+   "MoltoVibrato": {
+    "n": 138,
+    "recall": 0.644927536231884,
+    "ci_lo": 0.5590179795562208,
+    "ci_hi": 0.7244699128908075
+   },
+   "Slow_Legato_Forte": {
+    "n": 105,
+    "recall": 0.34285714285714286,
+    "ci_lo": 0.2529717774556551,
+    "ci_hi": 0.4418604408309865
+   },
+   "Slow_Legato_Piano": {
+    "n": 393,
+    "recall": 0.7150127226463104,
+    "ci_lo": 0.6676045774882243,
+    "ci_hi": 0.7591481950689729
+   },
+   "Slow_MoltoVibrato": {
+    "n": 89,
+    "recall": 0.4943820224719101,
+    "ci_lo": 0.3866645025693345,
+    "ci_hi": 0.6024838801016665
+   },
+   "Slow_StraightTone": {
+    "n": 95,
+    "recall": 0.7263157894736842,
+    "ci_lo": 0.6252367251216564,
+    "ci_hi": 0.8127992263239103
+   },
+   "SpeakInRhythm": {
+    "n": 20,
+    "recall": 0.8,
+    "ci_lo": 0.5633859970033317,
+    "ci_hi": 0.9426660029499672
+   },
+   "StraightTone": {
+    "n": 250,
+    "recall": 0.68,
+    "ci_lo": 0.6182911118778833,
+    "ci_hi": 0.7373790389249784
+   },
+   "Trill": {
+    "n": 90,
+    "recall": 0.6,
+    "ci_lo": 0.4913413183034397,
+    "ci_hi": 0.7018860844296824
+   },
+   "Trillo": {
+    "n": 93,
+    "recall": 0.8172043010752689,
+    "ci_lo": 0.7235377538487686,
+    "ci_hi": 0.889755275397898
+   },
+   "VeryBreathy": {
+    "n": 88,
+    "recall": 0.7386363636363636,
+    "ci_lo": 0.6340682625333787,
+    "ci_hi": 0.8265512254416408
+   }
+  }
+ },
+ "confusion_pairs_MERT": {
+  "Belt_Harsh": {
+   "top_confused_with": "StraightTone",
+   "count": 9,
+   "n": 190
+  },
+  "Breathy": {
+   "top_confused_with": "StraightTone",
+   "count": 11,
+   "n": 87
+  },
+  "Fast_Articulated_Forte": {
+   "top_confused_with": "Fast_Articulated_Piano",
+   "count": 83,
+   "n": 338
+  },
+  "Fast_Articulated_Piano": {
+   "top_confused_with": "Fast_Articulated_Forte",
+   "count": 88,
+   "n": 358
+  },
+  "FullVoice": {
+   "top_confused_with": "StraightTone",
+   "count": 6,
+   "n": 95
+  },
+  "Lip_Trill": {
+   "top_confused_with": null,
+   "count": 0,
+   "n": 159
+  },
+  "MessaDiVoce": {
+   "top_confused_with": "StraightTone",
+   "count": 13,
+   "n": 99
+  },
+  "MoltoVibrato": {
+   "top_confused_with": "Slow_Legato_Piano",
+   "count": 20,
+   "n": 138
+  },
+  "Slow_Legato_Forte": {
+   "top_confused_with": "Slow_Legato_Piano",
+   "count": 23,
+   "n": 105
+  },
+  "Slow_Legato_Piano": {
+   "top_confused_with": "Slow_Legato_Forte",
+   "count": 22,
+   "n": 393
+  },
+  "Slow_MoltoVibrato": {
+   "top_confused_with": "Slow_Legato_Piano",
+   "count": 21,
+   "n": 89
+  },
+  "Slow_StraightTone": {
+   "top_confused_with": "VeryBreathy",
+   "count": 11,
+   "n": 95
+  },
+  "SpeakInRhythm": {
+   "top_confused_with": "MoltoVibrato",
+   "count": 2,
+   "n": 20
+  },
+  "StraightTone": {
+   "top_confused_with": "Belt_Harsh",
+   "count": 19,
+   "n": 250
+  },
+  "Trill": {
+   "top_confused_with": "MessaDiVoce",
+   "count": 10,
+   "n": 90
+  },
+  "Trillo": {
+   "top_confused_with": "Trill",
+   "count": 8,
+   "n": 93
+  },
+  "VeryBreathy": {
+   "top_confused_with": "Slow_StraightTone",
+   "count": 14,
+   "n": 88
+  }
+ }
+}

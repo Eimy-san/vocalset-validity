@@ -1,0 +1,10 @@
+{
+  "random_cv_uar": 0.6620855117280011,
+  "singer_grouped_uar": 0.6098031906177867,
+  "gap": 0.05228232111021447,
+  "without_f0_range_uar": 0.603446922600999,
+  "f0_fail_only_uar": NaN,
+  "plus_fail_rate_delta": -0.01395597592064901,
+  "gender_predictability": 0.97165991902834,
+  "verdict": "REAL"
+}
