@@ -99,3 +99,17 @@ Second external GPT review (HSSC_revision_review.md + HSSC_HC34.zip recheck pack
 - Main PDF: 32 pp, 0 overfull, 0 undefined. Supplement: 14 pp, 0/0.
 - **Flat submission zip** `hssc-manuscript.zip`: manuscript.tex + Figure1.png + Figure2.pdf(info) + Figure3.pdf(per-class) + Figure4.pdf(protocol) + Figure5.pdf(checkpoints) — no subfolders, no underscores, figure file names match rendered numbers; independently compiled clean (32 pp). Supplementary submitted as separate PDF.
 - **GitHub synced** (commits e821ef4, bcdfffd, 06224c3, 296bffc): all result JSONs (incl. dynamics_results_v2, mert_verify_report, multi_checkpoint, gtsinger_results), 11 new/updated scripts, updated README (4 data-quality notes), ledger; mislabeled `official_split_results.json` removed.
+
+
+## Editorial polish round (author instruction, 2026-12-19 night)
+
+- 60 em-dash constructions removed across the four sections (0 remain in section sources).
+- Defensive and internal-engineering phrasing removed: MusicFM/music2vec note reworded as a scope statement; duplicated-column rationale softened to reproducibility framing; "deliberately" hedges dropped.
+- **Captions restored under every in-text figure** (build script now keeps \caption in place) while the end-of-paper Figure legends list is retained for HSSC compliance.
+- **Keywords added** after the abstract (6 terms, UK spelling).
+- **Use-of-AI statement removed** from the end matter and the "Use of AI tools" paragraph removed from Method; no AI-usage content remains in the paper.
+- **Data and Code availability merged** into a single Data availability statement (journal system has one data declaration).
+- **Consent for publication** and **Acknowledgements** added, both "Not applicable."
+- Body count **7,997 words** (4-section count, headings + citations + math included); abstract 217 words; main 32 pp, 0 overfull, 0 undefined; supplement 14 pp, 0/0.
+- Citation audit: every figure (1-5), every main table (1-4), and every supplementary table (S1-S16) is cited in the main text; whole figures, not single panels only (panel cites are additive).
+- Submission zip rebuilt and independently compiled (32 pp clean); package + PDFs pushed to GitHub (edbd2a1).
