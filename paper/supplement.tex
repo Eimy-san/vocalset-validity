@@ -1,6 +1,7 @@
 \documentclass[12pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{times}
+\usepackage[htt]{hyphenat}
 \usepackage{booktabs}
 \usepackage{caption}
 \usepackage{longtable}
@@ -11,23 +12,25 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \newcommand{\uar}{\textsc{uar}}
 \newcommand{\feat}{\textsc{hc34}}
+\newcommand{\featrms}{\textsc{hc34-rms}}
 \newcommand{\mert}{\textsc{mert}}
 \newcommand{\wv}{\textsc{wav2vec}}
+
+\setlength{\emergencystretch}{3em}
 
 \begin{document}
 
 \title{Supplementary Material for\\
-``Measurement validity and generalizability of automated vocal-technique
-assessment: a singer-disjoint evaluation of handcrafted and self-supervised
-acoustic features''}
+``Measurement validity of automated vocal-technique assessment: a
+singer-disjoint evaluation for singing pedagogy''}
 \author{}
 \date{}
 \maketitle
 
-\section{S1. Full feature--head matrix}
+\section*{S1. Full feature--head matrix}
 
 Table~\ref{tab:s1} reports the complete technique-classification matrix under
-singer-grouped five-fold cross-validation, including the linear SVM that was
+singer-grouped five-fold cross-validation, including an RBF-kernel SVM that was
 run only for the low-dimensional handcrafted set (heads were selected before
 seeing results; no hyperparameter search was performed on held-out singers).
 All values are unweighted average recall over the 17 technique classes,
@@ -51,13 +54,13 @@ HC + MERT stats & 0.719 & --- & 0.495 & 0.710 \\
 \end{tabular}
 \end{table}
 
-\section{S2. Singer-identity decoding}
+\section*{S2. Singer-identity decoding}
 
 Identity was decoded with folds grouped by \emph{technique}: each fold holds
 out all recordings of one or more technique categories, so identity is
 predicted on recordings of held-out technique contexts and cannot borrow from
-same-technique recordings of the same singer. Table~\ref{tab:s2} reports all
-heads that were run for this probe. The corresponding technique-classification
+same-technique recordings of the same singer. Table~\ref{tab:s2} reports the logistic-regression
+and MLP heads, the two heads run for this probe. The corresponding technique-classification
 values for the same feature sets under singer-grouped cross-validation appear
 in Table~S1 (LogReg/MLP columns); the main-text figure pairs the two axes
 directly.
@@ -66,30 +69,34 @@ directly.
 \centering
 \caption{Singer-identity decoding, \uar{} over 20 singers, technique-grouped 5-fold CV.}
 \label{tab:s2}
-\begin{tabular}{lccc}
+\begin{tabular}{lcc}
 \toprule
-Feature set & LogReg & RF & MLP \\
+Feature set & LogReg & MLP \\
 \midrule
-Handcrafted (34-d) & 0.458 & 0.563 & --- \\
-wav2vec 2.0 mean (768-d) & --- & --- & --- \\
-wav2vec 2.0 stats (2304-d) & 0.720 & 0.693 & --- \\
-MERT stats (2304-d) & 0.846 & 0.835 & --- \\
+Handcrafted (34-d) & 0.458 & 0.563 \\
+wav2vec 2.0 stats (2304-d) & 0.720 & 0.693 \\
+MERT stats (2304-d) & 0.846 & 0.835 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 A sex-predictability probe (logistic regression on the handcrafted battery,
 singer-grouped folds) reached 0.972, confirming that voice-type information
-is abundant in these acoustic summaries; because the factorial design gives
-every singer every technique, sex is marginally independent of the technique
-labels and cannot by itself produce class-discriminative shortcuts.
+is abundant in these acoustic summaries; because 323 of the 340
+singer--technique cells are populated (Supplementary Table~S12), sex is close
+to marginally independent of the technique labels and cannot by itself produce
+large class-discriminative shortcuts, although residual imbalance and
+voice-type-dependent realizations of the same technique remain possible.
 
-\section{S3. Per-class recall with exact intervals}
+\section*{S3. Per-class recall with exact intervals}
 
 Table~\ref{tab:sperc} lists pooled per-class recall with exact
 Clopper--Pearson 95\% intervals for the two strongest feature sets
 (logistic-regression head, pooled across singer-grouped cross-validation
-folds). These values back the main-text Figure~3 dumbbell plot.
+folds). These values back the main-text Figure~3 dumbbell plot. The intervals
+are descriptive at the recording level for each class; they quantify
+binomial uncertainty of the pooled recall given the class size, not
+singer-level sampling uncertainty.
 
 \begin{table}[H]
 \centering
@@ -122,7 +129,7 @@ VeryBreathy (88) & 0.591 [0.481, 0.695] & 0.739 [0.634, 0.827] \\
 \end{tabular}
 \end{table}
 
-\section{S4. Seed stability}
+\section*{S4. Seed stability}
 
 Table~\ref{tab:s4} lists per-seed cross-validation \uar{} values for two
 representative feature--head pairs (columns are five random seeds).
@@ -165,12 +172,17 @@ CNN (seed 2) & 0.475 & 0.283 & 0.327 & 0.527 & 0.097 & 0.342 & 0.152 \\
 \end{tabular}
 \end{table}
 
-\section{S5. The 60 random five-singer splits}
+\section*{S5. The 60 random five-singer splits}
 
 Table~\ref{tab:s6} lists, for each of the 60 random five-singer test splits,
 the held-out singers and the per-split \uar{} of \feat{} and \mert{}
 statistics (logistic-regression head). Splits were drawn once with a fixed
-seed and reused for both feature sets, so the comparison is paired.
+seed and reused for both feature sets, so the comparison is paired. The same
+sixty splits were also run for MERT-v1-330M against \feat{} with the identical
+seed and split assignment; per-split arrays for that run are summarized in the
+released result file (mean advantage $+0.096$, $\mathit{SD}=0.030$, range
+$[+0.039, +0.161]$, positive in 60/60 splits), mirroring the \mert{}-v1-95M
+values listed here ($+0.098 \pm 0.029$).
 
 \begin{longtable}{rllcc}
 \caption{Per-split results for the 60 random five-singer test splits.}
@@ -248,7 +260,7 @@ seed and reused for both feature sets, so the comparison is paired.
 \bottomrule
 \end{longtable}
 
-\section{S6. Confusion pairs}
+\section*{S6. Confusion pairs}
 
 Table~\ref{tab:s7} lists the largest true-class $\to$ predicted-class
 confusion masses for both representations (pooled CV folds, logistic-regression
@@ -258,7 +270,8 @@ head), sorted by \feat{} frequency.
 \centering
 \caption{Largest confusion pairs. Counts are recordings; denominators are class sizes.}
 \label{tab:s7}
-\small
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{lr lr}
 \toprule
 \multicolumn{2}{c}{\feat{}} & \multicolumn{2}{c}{\mert{} stats} \\
@@ -286,7 +299,7 @@ SpeakInRhythm $\to$ Belt\_Harsh & 1 & SpeakInRhythm $\to$ MoltoVibrato & 2 \\
 \end{tabular}
 \end{table}
 
-\section{S7. Feature definitions}
+\section*{S7. Feature definitions}
 
 Table~\ref{tab:s8} summarizes the 34 handcrafted measurements. F0- and
 amplitude-based quantities (21) were derived from the released per-frame
@@ -298,23 +311,23 @@ spectral version.
 \centering
 \caption{Handcrafted feature battery (\feat{}, 34 dimensions).}
 \label{tab:s8}
-\small
-\begin{tabular}{ll}
+\footnotesize
+\begin{tabular}{l p{9.2cm}}
 \toprule
 Features & Interpretation \\
 \midrule
 f0\_mean, f0\_median & central F0 level (Hz) \\
 f0\_std, f0\_range, f0\_iqr & F0 dispersion \\
 f0\_min, f0\_max & F0 extremes \\
-jitter\_local, jitter\_rap & cycle-to-cycle F0 perturbation \\
-vib\_rate, vib\_extent & vibrato rate (Hz) and extent (semitones) \\
+jitter\_local, jitter\_rap & frame-to-frame relative F0 change and its running average (proxies, not cycle-based jitter) \\
+vib\_rate, vib\_extent & vibrato rate; extent (numerically identical to f0\_range over voiced frames; retained for reproducibility of the released table) \\
 amp\_mean, amp\_std, amp\_range, amp\_cv & amplitude level, dispersion, dynamics \\
 tremolo\_rate & amplitude oscillation rate \\
 voicing\_ratio, n\_frames, n\_voiced\_frames & phonation proportion and frame counts \\
 contour\_slope, n\_direction\_changes & pitch-contour shape and control \\
 duration\_s & recording duration \\
-loudness\_db & absolute loudness estimate \\
-spr\_db, spr\_mean\_db & spectral peak-to-rest ratio (spot and mean) \\
+loudness\_db & within-recording level (RMS in dB after peak normalization; not an absolute calibrated loudness) \\
+spr\_db, spr\_mean\_db & band-peak contrast: frame-wise dB difference between the strongest 2--4~kHz component and the strongest component below 2~kHz (median and mean across frames) \\
 hnr\_proxy\_db & harmonics-to-noise proxy \\
 band\_ratio\_spr\_d & energy concentration around spectral peak \\
 hf\_ratio & high-frequency energy ratio \\
@@ -327,7 +340,7 @@ spec\_jitter\_local & spectral-domain jitter estimate \\
 \end{tabular}
 \end{table}
 
-\section{S8. Implementation details}
+\section*{S8. Implementation details}
 
 Feature extraction and classification used Python with \texttt{scikit-learn};
 self-supervised features were extracted with PyTorch (2.6.0, CUDA 12.4) using
@@ -346,8 +359,274 @@ Monte Carlo $p = 1/201 = 0.005$; no permuted
 statistic exceeded the observed value). Bootstrap intervals on the official split used 1{,}000
 resamples of test recordings. The audit chain (file naming, joins, relabeling,
 ledger) is described in the main text; the analysis manifest contains 2{,}688
-recordings, of which 2{,}687 entered all analyses: one recording (singer m8,
-scales context, Slow\_Legato\_Forte) produced no valid MERT embedding at
-extraction and was lost in the inner join of feature tables.
+rows, of which 2{,}687 carry a technique label and entered all analyses (one
+recording, singer m8, scales context, has no technique label in the released
+annotations). Four of the five recordings relabelled from the
+\texttt{sow\_forte} naming defect are stored under the defected file names in
+the distributed audio archive; the same \texttt{slow}/\texttt{sow} string
+mapping used in the audit is applied whenever distributed waveforms are
+located, so all four labelled recordings contribute to every feature table and
+analysis, and no analysis subset excludes them.
+The MERT checkpoints were loaded through the transformers (5.17.0)
+Wav2Vec2Model interface. Loading was verified against the official
+implementations: both released variants (\texttt{MERT-v1-95M},
+\texttt{MERT-v1-330M}) load with no missing, unexpected, or mismatched weights
+(\texttt{output\_loading\_info}); on test inputs the Wav2Vec2Model forward pass
+produces hidden states identical (maximum absolute difference $0.0$) to the
+official \texttt{MERTModel} implementation loaded with
+\texttt{trust\_remote\_code=True}; and re-extracting the statistics pooling for
+a test recording reproduces the released cached feature table to float32
+precision (cosine similarity $1.0000$, maximum absolute difference $0.0024$).
+The support-vector machine used for the handcrafted set was an RBF-kernel SVC
+($C=1$).
+
+\begin{sloppypar}
+\raggedright
+The checkpoint-grid extension used the same extraction and classification
+machinery for seven speech-domain checkpoints --- wav2vec~2.0 Base
+(\texttt{wav2vec2-base}), wav2vec~2.0 Large XLS-R-53
+(\texttt{wav2vec2-\allowbreak large-\allowbreak xlsr-\allowbreak 53}), HuBERT Base and Large
+(\texttt{hubert-base-\allowbreak ls960}, \texttt{hubert-large-\allowbreak ll60k}), and WavLM Base,
+Base+, and Large (\texttt{wavlm-*}) --- all from the official \texttt{facebook/}
+and \texttt{microsoft/} releases at 16~kHz, and the two released MERT variants
+(\texttt{MERT-v1-95M}, \texttt{MERT-v1-330M}; 24~kHz), all frozen
+with statistics pooling of final-layer states. Two additional music-domain
+models (data2vec-audio-base distribution copies and music2vec-v1) could not be
+loaded reproducibly from the accessible distribution (corrupt configuration
+files upstream) and were excluded rather than run in a broken state; MusicFM
+requires a non-standard architecture and was likewise excluded. For GTSinger,
+audio (48~kHz) was resampled to each model's sampling rate by linear
+interpolation, mirroring the VocalSet preprocessing; the external evaluation
+used the logistic-regression head (the primary head of the main study) with
+singer-grouped five-fold cross-validation, cross-lingual transfer folds,
+a random-utterance reference, a song-grouped singer-identity probe, and a
+200-permutation label-permutation control for MERT-v1-95M.
+\fussy
+\emergencystretch=0pt
+
+\end{sloppypar}
+
+\section*{S9. Multi-checkpoint grid: full fold values}
+
+\begin{table}[H]
+\centering\small
+\caption{Singer-grouped five-fold CV \uar{} per fold for each checkpoint (logistic regression). Seeds and fold assignment identical to the main analysis.}
+\begin{tabular}{lccccc}
+\toprule
+Representation & F1 & F2 & F3 & F4 & F5 \\
+\midrule
+Handcrafted battery (34-d) & 62.2 & 58.3 & 61.4 & 63.6 & 58.4 \\
+wav2vec 2.0 Base & 64.8 & 54.9 & 54.6 & 58.7 & 51.1 \\
+wav2vec 2.0 Large (XLS-R-53) & 68.5 & 62.4 & 63.0 & 64.3 & 59.2 \\
+HuBERT Base & 64.1 & 55.9 & 53.8 & 56.8 & 55.7 \\
+HuBERT Large & 63.3 & 61.2 & 58.4 & 56.5 & 50.3 \\
+WavLM Base & 55.5 & 52.9 & 50.1 & 49.4 & 50.0 \\
+WavLM Base+ & 60.1 & 57.8 & 53.6 & 56.0 & 50.8 \\
+WavLM Large & 64.1 & 63.3 & 59.8 & 56.4 & 60.1 \\
+MERT-v1-95M & 77.4 & 65.1 & 75.8 & 69.8 & 68.9 \\
+MERT-v1-330M & 78.6 & 69.2 & 67.2 & 69.2 & 64.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{S10. GTSinger external validation: full results}
+
+\begin{table}[H]
+\centering\small
+\caption{GTSinger evaluation, all checkpoints (logistic-regression head): singer-grouped CV, cross-lingual transfer in both directions (eu$\to$as: train European-language singers, test Asian-language singers; as$\to$eu: the reverse), and random-utterance CV reference (utterance-level folds, ignoring singer overlap) for the instructed-technique vs.\ control detection tasks. Permutation control for MERT-v1-95M: real 0.857 (Breathy) and 0.777 (Vibrato) vs.\ permuted maxima 0.542 and 0.543; no permuted run exceeded the observed value (Monte Carlo $p = 1/201 = 0.005$).}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{Breathy} & \multicolumn{4}{c}{Vibrato} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Representation & CV & eu$\to$as & as$\to$eu & Rand & CV & eu$\to$as & as$\to$eu & Rand \\
+\midrule
+wav2vec 2.0 Base & 88.3 & 91.4 & 82.0 & 93.0 & 68.3 & 71.4 & 66.7 & 78.1 \\
+wav2vec 2.0 Large (XLS-R-53) & 87.3 & 87.8 & 84.5 & 92.5 & 79.0 & 82.1 & 77.7 & 88.5 \\
+HuBERT Base & 83.0 & 85.6 & 82.1 & 90.8 & 74.0 & 81.2 & 72.1 & 82.2 \\
+HuBERT Large & 86.0 & 91.1 & 86.3 & 92.9 & 75.0 & 80.4 & 74.9 & 84.0 \\
+WavLM Base & 82.1 & 86.5 & 82.3 & 89.0 & 70.7 & 74.8 & 68.5 & 73.3 \\
+WavLM Base+ & 83.8 & 86.6 & 83.7 & 90.5 & 70.6 & 80.2 & 69.6 & 80.0 \\
+WavLM Large & 86.4 & 91.8 & 86.6 & 93.2 & 76.5 & 79.7 & 75.3 & 85.6 \\
+MERT-v1-95M & 85.7 & 86.2 & 77.3 & 93.2 & 77.7 & 79.4 & 75.8 & 88.8 \\
+MERT-v1-330M & 85.7 & 87.4 & 83.1 & 94.9 & 70.7 & 71.9 & 71.0 & 87.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{S11. GTSinger subset audit}
+
+\begin{table}[H]
+\centering\small
+\caption{Utterance counts in the GTSinger subset used for external validation, by language, technique task, and group. Each detection task is balanced by construction because technique and control groups are recorded for the same songs.}
+\begin{tabular}{llrr}
+\toprule
+Language & Task & Technique group & Control group \\
+\midrule
+English & Breathy & 361 & 361 \\
+English & Vibrato & 302 & 302 \\
+Italian & Breathy & 170 & 170 \\
+Italian & Vibrato & 149 & 149 \\
+Japanese & Breathy & 141 & 141 \\
+Japanese & Vibrato & 103 & 103 \\
+Korean & Breathy & 196 & 196 \\
+Korean & Vibrato & 205 & 205 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The subset covers eleven professional singers (EN-Alto-1, EN-Alto-2,
+EN-Tenor-1, IT-Bass-1, IT-Bass-2, IT-Soprano-1, JA-Soprano-1, JA-Tenor-1,
+KO-Soprano-1, KO-Soprano-2, KO-Tenor-1), 120 songs, and 3{,}254 utterances
+joined from the released metadata (28{,}628 utterances corpus-wide) against
+the audio distribution. Labels are taken from the released group structure
+(technique group vs.\ control group of the same songs) with phoneme-level
+technique annotations used only for the audit summary; the GTSinger release
+uses the CC BY-NC-SA 4.0 licence.
+
+
+\section*{S12. VocalSet technique--context support matrix}
+
+The released Annotated-VocalSet annotations do not form a complete factorial
+design: singer--technique cells are populated for 323 of 340 combinations, only
+five technique categories are sung by all 20 singers, and several technique
+families are bound to specific contexts. Table~\ref{tab:s12} gives the full
+support matrix (recordings per technique and context, merged into four
+context families; the three song excerpts are pooled). A context-only predictor
+of the technique label (assigning each context its most frequent technique)
+reaches \uar{} 0.131 against a 0.059 chance level; this value is an
+in-sample description (the modal class is chosen on the same table on which it
+is evaluated) and quantifies the association structure of the released
+annotation table, not a generalizable predictor. As a related check on
+coarsely blocked attributes, the best fixed sex-to-modal-class rule over the
+full table yields \uar{} 0.065 (chance 0.059), so binary sex alone can
+account for barely more than chance-level class discrimination; this does not
+rule out other singer-level cues. Per-class error structure and the
+protocol analyses in the main text are therefore the primary validity evidence
+rather than any claim of full counterfactual balance.
+
+\begin{table}[H]
+\centering\small
+\caption{Recordings per technique category and context family, and the number of singers (of 20) with at least one recording of the technique.}
+\label{tab:s12}
+\begin{tabular}{lrrrrrr}
+\toprule
+Technique & Singers & Scales & Arpeggios & Long tones & Song excerpts & Total \\
+\midrule
+Belt/harsh onset & 19 & 95 & 95 & 0 & 0 & 190 \\
+Breathy & 18 & 87 & 0 & 0 & 0 & 87 \\
+Fast articulated, forte & 19 & 158 & 180 & 0 & 0 & 338 \\
+Fast articulated, piano & 19 & 181 & 177 & 0 & 0 & 358 \\
+Full voice & 19 & 0 & 0 & 95 & 0 & 95 \\
+Lip trill & 20 & 61 & 98 & 0 & 0 & 159 \\
+Messa di voce & 20 & 0 & 0 & 99 & 0 & 99 \\
+Molto vibrato & 19 & 86 & 0 & 0 & 52 & 138 \\
+Slow legato, forte & 18 & 51 & 54 & 0 & 0 & 105 \\
+Slow legato, piano & 20 & 193 & 200 & 0 & 0 & 393 \\
+Slow molto vibrato & 18 & 0 & 89 & 0 & 0 & 89 \\
+Slow straight tone & 19 & 0 & 95 & 0 & 0 & 95 \\
+Speak in rhythm & 20 & 0 & 0 & 0 & 20 & 20 \\
+Straight tone & 20 & 94 & 0 & 98 & 58 & 250 \\
+Trill & 18 & 0 & 0 & 90 & 0 & 90 \\
+Trillo & 19 & 0 & 0 & 93 & 0 & 93 \\
+Very breathy & 18 & 0 & 88 & 0 & 0 & 88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section*{S13. Within-singer dynamics: paired-ranking, two-way detection, and partner-control details}
+
+This section documents the post hoc paired-dynamics analyses summarized in Section~3.4 of the main text. All analyses in this section run on the full audited manifest of 2{,}687 labelled recordings: the five m8 scale recordings affected by the \texttt{sow\_forte} naming defect are stored under the defected file names in the distributed audio archive, and the same \texttt{slow}/\texttt{sow} string mapping used in the audit is applied when locating waveforms, so all labelled recordings contribute (the four labelled ones plus one unlabelled take that carries no technique label and is excluded throughout; the seventeen-class reference value from this re-run, \feat{}, 0.608 \uar{}, matches Table~1 exactly). The paired-ranking task (Table~S13; per-singer values in Table~S14) constructs same-singer, same-context pairs from the corpus file naming: two recordings form a pair when their file names are identical after removing the dynamic token (\emph{forte}/\emph{piano}), each context group is required to contain exactly one forte and one piano recording, and ties (probability margins below $10^{-12}$) are scored as errors; none occurred. The score of a pair is the difference of forte-minus-piano out-of-fold class-probability margins between its two recordings, where the out-of-fold probabilities come from the same singer-grouped five-fold cross-validation used throughout the paper (logistic-regression head). The \featrms{} variant replaces the peak-normalized level summary \texttt{spec\_loudness\_db} with the waveform RMS level in dBFS of the distributed audio (16-bit full-scale reference, no peak normalization); the \mert{} variant is the statistics pooling of MERT-v1-95M. The two-way detection task (Table~S15) fits a logistic-regression head (standard scaler inside each fold, $C=1$, 3{,}000 iterations) to all recordings of the two dynamic classes of a context under the same singer-grouped splitting procedure, applied to the singers available for each task (20 for slow legato, 19 for fast articulated), and is therefore a singer-disjoint task, not a within-singer one; a variant re-using the main analysis' 20-singer fold assignment is reported in the same table. The partner-control analysis (Table~S16) keeps each forte take's out-of-fold scores fixed and scores it against same-fold piano takes by \emph{different} singers matched on exercise, key, speed, and vowel; each forte take is counted once, with its partner margins averaged before comparison, and forte takes without an eligible partner are omitted. A second naming defect surfaces here: ten of singer f2's fast-articulated recordings spell \emph{arpeggios} as \texttt{arepggios} in the release file names; the match key normalizes this spelling, so all 323 fast-articulated forte takes are eligible (without normalization, ten takes would be unmatched and the fast-articulated values would rest on 313 takes, changing accuracies by at most 0.4 points with unchanged conclusions). Exact binomial intervals in this section are descriptive at the recording or pair level, not singer-level uncertainty. Because the pairing rule was designed after inspecting the seventeen-class errors, all results in this section are exploratory.
+
+\begin{table}[H]
+\centering\small
+\caption{Paired within-singer dynamic ranking by feature set: correct pairs and exact Clopper--Pearson 95\% intervals (descriptive, pair level).}
+\label{tab:s13a}
+\begin{tabular}{llrrrll}
+\toprule
+Features & Context & Singers & Pairs & Correct & Accuracy & 95\% CI \\
+\midrule
+\feat{} & Slow legato & 18 & 105 & 94 & 0.895 & [0.820, 0.947] \\
+\feat{} & Fast articulated & 19 & 323 & 289 & 0.895 & [0.856, 0.926] \\
+\midrule
+\featrms{} & Slow legato & 18 & 105 & 96 & 0.914 & [0.844, 0.960] \\
+\featrms{} & Fast articulated & 19 & 323 & 307 & 0.951 & [0.921, 0.971] \\
+\midrule
+\mert{}-stats & Slow legato & 18 & 105 & 95 & 0.905 & [0.832, 0.953] \\
+\mert{}-stats & Fast articulated & 19 & 323 & 292 & 0.904 & [0.867, 0.934] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Paired ranking per singer with the \feat{} battery (correct/pairs): slow legato (18 singers) and fast articulated (19 singers).}
+\label{tab:s13b}
+\begin{tabular}{lcc}
+\toprule
+Singer & Slow legato & Fast articulated \\
+\midrule
+f1 & 8/8 & 20/20 \\
+f2 & 5/6 & 17/20 \\
+f3 & 5/5 & 18/20 \\
+f4 & 3/4 & 15/15 \\
+f5 & 5/5 & 15/20 \\
+f6 & 4/5 & 18/20 \\
+f7 & 6/6 & 13/18 \\
+f8 & 5/5 & 20/20 \\
+f9 & 8/8 & 15/15 \\
+m1 & -- & 6/7 \\
+m11 & 6/6 & 14/16 \\
+m2 & 4/5 & 17/20 \\
+m3 & 7/7 & 14/15 \\
+m4 & 5/5 & 10/10 \\
+m5 & 4/6 & 18/19 \\
+m6 & 6/6 & 17/17 \\
+m7 & 5/5 & 20/20 \\
+m8 & 6/7 & 11/12 \\
+m9 & 2/6 & 11/19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Two-way dynamic detection (\uar{}; positives = forte recordings, negatives = piano recordings of the same context). Task folds: singer-grouped folds re-drawn within each task over the singers available for it. Main folds: the main analysis' 20-singer fold assignment re-used (identical to task folds for slow legato, which has all 20 singers).}
+\label{tab:s13c}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lllrlll}
+\toprule
+Context & Features & Pos./Neg. & Singers & \uar{} (task) & Per-fold (task) & \uar{} (main) \\
+\midrule
+Slow legato & \feat{} & 105 / 393 & 20 & 0.638 & 0.674, 0.638, 0.624, 0.595, 0.657 & 0.638 \\
+Slow legato & \featrms{} & 105 / 393 & 20 & 0.743 & 0.728, 0.800, 0.755, 0.643, 0.789 & 0.743 \\
+Slow legato & \mert{}-stats & 105 / 393 & 20 & 0.826 & 0.926, 0.886, 0.807, 0.731, 0.780 & 0.826 \\
+Fast articulated & \feat{} & 338 / 358 & 19 & 0.690 & 0.790, 0.682, 0.688, 0.675, 0.616 & 0.684 \\
+Fast articulated & \featrms{} & 338 / 358 & 19 & 0.728 & 0.839, 0.753, 0.799, 0.667, 0.584 & 0.728 \\
+Fast articulated & \mert{}-stats & 338 / 358 & 19 & 0.737 & 0.852, 0.675, 0.753, 0.727, 0.675 & 0.733 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Same-fold partner control: each forte take scored against same-singer vs.\ different-singer piano takes matched on exercise, key, speed, and vowel (same fold, same out-of-fold scores). Partner takes are reused across forte takes and filename matching does not guarantee octave-identical pitch; values are descriptive.}
+\label{tab:s13d}
+\begin{tabular}{llrrrrr}
+\toprule
+Features & Context & Forte takes & Self acc. & Other acc. & Self CI & Other CI \\
+\midrule
+\feat{} & Slow legato & 105 & 0.895 & 0.857 & [0.820, 0.947] & [0.775, 0.918] \\
+\feat{} & Fast articulated & 323 & 0.895 & 0.811 & [0.856, 0.926] & [0.764, 0.852] \\
+\midrule
+\featrms{} & Slow legato & 105 & 0.914 & 0.943 & [0.844, 0.960] & [0.880, 0.979] \\
+\featrms{} & Fast articulated & 323 & 0.951 & 0.879 & [0.921, 0.971] & [0.839, 0.913] \\
+\midrule
+\mert{}-stats & Slow legato & 105 & 0.905 & 0.886 & [0.832, 0.953] & [0.809, 0.940] \\
+\mert{}-stats & Fast articulated & 323 & 0.904 & 0.876 & [0.867, 0.934] & [0.835, 0.910] \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}

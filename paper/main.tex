@@ -1,5 +1,5 @@
 \documentclass[12pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=1in,headheight=15pt]{geometry}
 \usepackage{times}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -10,10 +10,20 @@
 \usepackage{placeins}
 \usepackage{natbib}
 \usepackage{microtype}
+\usepackage{setspace}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+\usepackage{fancyhdr}
 \captionsetup{font=small,labelfont=bf}
-\linespread{1.08}
+\doublespacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
 
 \newcommand{\uar}{\textsc{uar}}
 \newcommand{\feat}{\textsc{hc34}}
@@ -24,7 +34,21 @@
 assessment: a singer-disjoint evaluation of handcrafted and self-supervised
 acoustic features}
 
-\author{}
+\author{%
+  Yi Wang$^{1,\dagger,*}$ \quad
+  Chen Shao$^{2,\dagger}$ \quad
+  Jingze Li$^{3,*}$\\[8pt]
+  \small $^{1}$The University of Edinburgh, Edinburgh, United Kingdom\\
+  \small $^{2}$Saint Petersburg Conservatory, Saint Petersburg, Russia\\
+  \small $^{3}$School of Robotics, Wuhan University, Wuhan, China\\[10pt]
+  \small\upshape $\dagger$\,These authors contributed equally to this work and
+   share first authorship.\\[2pt]
+  \small $^{*}$\,Correspondence: Yi Wang, \texttt{ywang20@ed.ac.uk};
+   Jingze Li, \texttt{jingzeli@whu.edu.cn}.\\
+  \small Corresponding address: The University of Edinburgh, Old College,
+   South Bridge, Edinburgh EH8 9YL, UK.\\
+  \small Tel: +86\,15681252918.%
+}
 \date{}
 
 \begin{document}
