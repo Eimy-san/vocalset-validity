@@ -83,3 +83,19 @@ Second external GPT review (HSSC_revision_review.md + HSSC_HC34.zip recheck pack
 5. License decision still pending (README placeholder) — required before public claim in data availability.
 
 **Package state (this folder):** hssc_main.pdf 33 pp (0 undefined, 0 overfull; abstract 217 words; body ≤ 8,000 words by the 4-section count), Supplementary_Information.pdf 14 pp (0 undefined, 0 overfull), figures Figure1.png (approved image), Figure2/3/5.pdf regenerated 2026-12-19, cover letter unchanged (numbers still consistent).
+
+
+## Final-review round (GPT_Review_2.md, 2026-12-19 late) — FROZEN
+
+- **arepggios defect fixed in partner matching** (f2, 10 fast-articulated forte takes recovered): S16 now 323 eligible — self 0.895 / other 0.811 (matches GPT's independent recompute exactly); §3.4 numbers updated; defect documented in S13 intro + README data-quality note 2.
+- S13a/S13c/S13d references replaced by rendered numbers **S13/S14/S15/S16** (supplement intro).
+- §2.4 singer-ID wording: identity decoded for **known singers** on held-out technique categories (VocalSet) / held-out songs (GTSinger, 5–17 songs/singer).
+- §4.5 paired-ranking attribution scoped to "across the tested feature sets, highest from the RMS-level battery variant".
+- Abstract + §4.1 ranking-stability claim scoped to the **music-domain advantage over the handcrafted battery** (MERT-internal swap acknowledged).
+- Ethics declaration rewritten per corpus: GTSinger consent documented (CC BY-NC-SA 4.0); VocalSet/Annotated-VocalSet releases carry no separate consent statement we had access to; secondary analysis confined to redistributed recordings/metadata.
+- **Dual corresponding authors**: Yi Wang (ywang20@ed.ac.uk) + Jingze Li (jingzeli@whu.edu.cn).
+- Figure 1 music-notation detail: waived by the authors (kept as-is).
+- Body trimmed to **8,049 words** (headings + citations + inline math counted) vs HSSC "approximately 8,000"; abstract 217 words.
+- Main PDF: 32 pp, 0 overfull, 0 undefined. Supplement: 14 pp, 0/0.
+- **Flat submission zip** `hssc-manuscript.zip`: manuscript.tex + Figure1.png + Figure2.pdf(info) + Figure3.pdf(per-class) + Figure4.pdf(protocol) + Figure5.pdf(checkpoints) — no subfolders, no underscores, figure file names match rendered numbers; independently compiled clean (32 pp). Supplementary submitted as separate PDF.
+- **GitHub synced** (commits e821ef4, bcdfffd, 06224c3, 296bffc): all result JSONs (incl. dynamics_results_v2, mert_verify_report, multi_checkpoint, gtsinger_results), 11 new/updated scripts, updated README (4 data-quality notes), ledger; mislabeled `official_split_results.json` removed.
