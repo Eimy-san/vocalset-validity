@@ -1,0 +1,55 @@
+{
+ "transformers_version": "5.17.0",
+ "torch_version": "2.6.0+cu124",
+ "mert_v1_95m": {
+  "loading_info": {
+   "missing_keys": [],
+   "unexpected_keys": "set()",
+   "mismatched_keys": "set()",
+   "error_msgs": []
+  },
+  "n_missing": 0,
+  "n_unexpected": 0,
+  "n_mismatched": 0,
+  "snapshot_dirs": [
+   "/root/.cache/huggingface/hub/models--m-a-p--MERT-v1-95M/snapshots/12af15fef9d0ac838c3f475bfbbf26d2060dd4f5",
+   "/root/.cache/huggingface/hub/models--m-a-p--MERT-v1-95M/snapshots/13d615109e4d983bf62c3425230533842b0c7d1d"
+  ]
+ },
+ "mert_v1_330m": {
+  "loading_info": {
+   "missing_keys": [],
+   "unexpected_keys": "set()",
+   "mismatched_keys": "set()",
+   "error_msgs": []
+  },
+  "n_missing": 0,
+  "n_unexpected": 0,
+  "n_mismatched": 0,
+  "snapshot_dirs": [
+   "/root/.cache/huggingface/hub/models--m-a-p--MERT-v1-330M/snapshots/5240c2708a5acaee1007f43fb9735c7dcd0b78c9",
+   "/root/.cache/huggingface/hub/models--m-a-p--MERT-v1-330M/snapshots/feaf3eaf0a789896da8db7cf35747f311ead66b4"
+  ]
+ },
+ "official_class": "MERTModel",
+ "comparison": {
+  "m8_scales_f_slow_piano_e": {
+   "w2v2_shape": [
+    1,
+    654,
+    768
+   ],
+   "official_shape": [
+    1,
+    654,
+    768
+   ],
+   "max_absdiff_hidden": 0.0,
+   "pooled_vs_cached_maxabsdiff": 0.002413511276245117,
+   "pooled_vs_cached_cosine": 0.9999999619644019
+  }
+ },
+ "config_architectures": [
+  "MERTModel"
+ ]
+}

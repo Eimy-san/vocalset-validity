@@ -1,0 +1,18 @@
+{
+  "('English', 'Breathy', 'Breathy_Group')": 361,
+  "('English', 'Breathy', 'Control_Group')": 361,
+  "('English', 'Vibrato', 'Control_Group')": 302,
+  "('English', 'Vibrato', 'Vibrato_Group')": 302,
+  "('Italian', 'Breathy', 'Breathy_Group')": 170,
+  "('Italian', 'Breathy', 'Control_Group')": 170,
+  "('Italian', 'Vibrato', 'Control_Group')": 149,
+  "('Italian', 'Vibrato', 'Vibrato_Group')": 149,
+  "('Japanese', 'Breathy', 'Breathy_Group')": 141,
+  "('Japanese', 'Breathy', 'Control_Group')": 141,
+  "('Japanese', 'Vibrato', 'Control_Group')": 103,
+  "('Japanese', 'Vibrato', 'Vibrato_Group')": 103,
+  "('Korean', 'Breathy', 'Breathy_Group')": 196,
+  "('Korean', 'Breathy', 'Control_Group')": 196,
+  "('Korean', 'Vibrato', 'Control_Group')": 205,
+  "('Korean', 'Vibrato', 'Vibrato_Group')": 205
+}

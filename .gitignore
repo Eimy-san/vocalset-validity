@@ -13,3 +13,5 @@ venv/
 
 data/raw/
 data/audio/
+
+.ccm/
